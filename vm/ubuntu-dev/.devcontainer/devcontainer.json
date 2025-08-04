@@ -1,0 +1,23 @@
+{
+  "name": "Lazy Dev Cloud Native Host",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "settings": {
+    "terminal.integrated.defaultProfile.linux": "bash"
+  },
+  "extensions": [
+    "golang.go",
+    "hashicorp.terraform",
+    "redhat.vscode-yaml",
+    "ms-kubernetes-tools.vscode-kubernetes-tools",
+    "ms-azuretools.vscode-docker",
+    "amazonwebservices.aws-toolkit-vscode"
+  ],
+  "postCreateCommand": "go version && terraform version && kubectl version --client",
+  "remoteUser": "root",
+  "mounts": [
+    "source=${localEnv:HOME}/.aws,target=/root/.aws,type=bind"
+  ]
+}
